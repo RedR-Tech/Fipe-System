@@ -1,4 +1,4 @@
-from app.core.config import config
+from app.core.config import settings
 
 def imprimir(nome, ambiente, appDebug, url, timeout):
     print("Aplicação: ",nome)
@@ -9,4 +9,4 @@ def imprimir(nome, ambiente, appDebug, url, timeout):
     print("Timeout: ",timeout)
     print("Tipo Timeout: ", type(timeout))
 
-imprimir(config.APP_NAME, config.APP_ENV, config.APP_DEBUG, config.FIPE_API_URL, config.FIPE_API_TIMEOUT)
+imprimir(settings.APP_NAME, settings.APP_ENV, settings.APP_DEBUG, settings.FIPE_API_URL, settings.FIPE_API_TIMEOUT)
