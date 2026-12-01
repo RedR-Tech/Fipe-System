@@ -49,8 +49,21 @@ test('URL base: host local usa o Back-End local', () => {
 test('URL base: host de produção usa a mesma origem (/api/v1)', () => {
   assert.equal(carregar({ hostname: 'fipe.exemplo.com.br' }).api.API_BASE_URL, '/api/v1');
 });
-test('URL base: meta tag tem prioridade e a barra final é removida', () => {
-  const { api } = carregar({ hostname: 'localhost', meta: ' https://api.exemplo.com/api/v1/ ' });
+test('URL base: host local ignora meta tag de produção', () => {
+  const { api } = carregar({
+    hostname: 'localhost',
+    meta: 'https://api.exemplo.com/api/v1/'
+  });
+
+  assert.equal(api.API_BASE_URL, 'http://127.0.0.1:8000/api/v1');
+});
+
+test('URL base: meta tag tem prioridade em produção e a barra final é removida', () => {
+  const { api } = carregar({
+    hostname: 'fipe-system.onrender.com',
+    meta: ' https://api.exemplo.com/api/v1/ '
+  });
+
   assert.equal(api.API_BASE_URL, 'https://api.exemplo.com/api/v1');
 });
 

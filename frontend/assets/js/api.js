@@ -16,11 +16,21 @@
 
   /** Ordem: 1) <meta name="fipe-api-base-url"> 2) host local → AMBIENTES.local 3) AMBIENTES.producao */
   function resolverBaseUrl() {
+    const hostname = location.hostname;
+
+    if (HOSTS_LOCAIS.indexOf(hostname) !== -1) {
+        return AMBIENTES.local;
+    }
+
     const meta = document.querySelector('meta[name="fipe-api-base-url"]');
     const configurada = meta && meta.content ? meta.content.trim() : '';
-    if (configurada) return configurada.replace(/\/+$/, '');
-    return HOSTS_LOCAIS.indexOf(location.hostname) !== -1 ? AMBIENTES.local : AMBIENTES.producao;
-  }
+
+    if (configurada) {
+        return configurada.replace(/\/+$/, '');
+    }
+
+    return AMBIENTES.producao;
+}
 
   const API_BASE_URL = resolverBaseUrl();
   const TIMEOUT_MS = 20000;

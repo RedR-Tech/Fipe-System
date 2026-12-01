@@ -37,6 +37,7 @@ def create_app() -> FastAPI:
             "http://127.0.0.1:5500",
             "http://localhost:5500",
             "http://192.168.1.7:5501",
+            "https://fipe-system.onrender.com",
         ],
         allow_credentials=False,
         allow_methods=["GET"],
