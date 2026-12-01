@@ -1,0 +1,51 @@
+/* ==========================================================
+   Adaptação para telas (abordagem mobile-first em style.css)
+   ========================================================== */
+
+/* Celulares (< 640px): cabeçalho em duas linhas organizadas (logo + ações / navegação)
+   e não fixo, para não ocupar a tela pequena. */
+@media (max-width: 639px) {
+  .cabecalho { position: static; }
+  .cabecalho__interno { padding-block: .5rem; row-gap: .15rem; }
+  .cabecalho__acoes { margin-left: auto; }
+  .nav { order: 3; width: 100%; margin-left: 0; gap: 1.25rem; }
+}
+
+/* Celulares pequenos: status só com o indicador visual (texto continua para leitores de tela) */
+@media (max-width: 479px) {
+  .status-online__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Celulares grandes e tablets pequenos (≥ 640px) */
+@media (min-width: 640px) {
+  .container { padding-inline: 2rem; }
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resultado__dados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulario__acao { grid-column: 1 / -1; }
+  .formulario__acao .botao { width: auto; min-width: 220px; }
+  .consulta, .resultado { padding: 1.75rem; }
+  .hero { padding: 3rem 2.5rem; }
+}
+
+/* Tablets (≥ 768px) */
+@media (min-width: 768px) {
+  .nav { margin-left: 2rem; margin-right: auto; }
+  .hero { grid-template-columns: 1.2fr .8fr; align-items: center; }
+  .abas { width: fit-content; }
+  .aba { min-width: 130px; }
+}
+
+/* Notebooks (≥ 1024px) */
+@media (min-width: 1024px) {
+  .formulario { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resultado__dados { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { padding: 4rem 3.5rem; }
+  .secao { padding-top: 4rem; }
+}
+
+/* Monitores grandes (≥ 1600px) */
+@media (min-width: 1600px) {
+  html { font-size: 112.5%; }
+  .container { max-width: 1320px; }
+}

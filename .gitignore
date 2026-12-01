@@ -1,6 +1,35 @@
-.venv/
-venv/
+﻿# Python
 __pycache__/
-.pytest_cache/
-.env
 *.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+backend/.env
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+
+# Dependências e arquivos de distribuição
+node_modules/
+dist/
+
+# Backup local
+backend.zip

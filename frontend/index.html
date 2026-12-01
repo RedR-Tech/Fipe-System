@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIPE System — Consulte o preço FIPE do seu veículo</title>
+  <meta name="description" content="Consulte o preço da Tabela FIPE de carros, motos e caminhões de forma rápida e simples.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="fipe-api-base-url" content="http://192.168.1.7:8000/api/v1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M8 23l5-14h10M13 16h8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Aplica o tema salvo antes da primeira pintura (evita "piscar" no modo escuro). A lógica completa fica em main.js. -->
+  <script>(function(){try{var t=localStorage.getItem('fipe-tema');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-tema',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/veiculos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="topo">
+  <a class="pular-conteudo" href="#consulta">Ir para a consulta</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a class="logo" href="#topo" aria-label="FIPE System — início"><span class="logo__fipe">FIPE</span><span class="logo__system">System</span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#consulta">Consulta</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+      <div class="cabecalho__acoes">
+        <p class="status-online" id="status-online" data-estado="online">
+          <span class="status-online__ponto" aria-hidden="true"></span>
+          <span class="status-online__texto" id="status-online-texto">Consulta online</span>
+        </p>
+        <button type="button" class="botao-tema" id="botao-tema" aria-label="Ativar modo escuro">
+          <svg class="icone-lua" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icone-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero-wrap" aria-labelledby="titulo-hero">
+      <div class="hero">
+        <div class="hero__texto">
+          <h1 id="titulo-hero">Descubra quanto vale seu veículo.</h1>
+          <p>Consulte o valor de referência da Tabela FIPE para carros, motos e caminhões. Escolha o veículo, informe modelo e ano e veja o preço em poucos segundos.</p>
+          <div class="hero__acoes">
+            <a class="botao botao--primario" href="#consulta">Consultar preço</a>
+            <a class="botao botao--fantasma" href="#como-funciona">Como funciona</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <svg viewBox="0 0 320 230" role="presentation" focusable="false">
+            <path d="M40 190A120 120 0 0 1 280 190" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M40 190A120 120 0 0 1 232 94" fill="none" stroke="#5B8DEF" stroke-width="14" stroke-linecap="round"/>
+            <g stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round">
+              <path d="M52 118l10 6M84 66l8 8M160 42v12M236 66l-8 8M268 118l-10 6"/>
+            </g>
+            <path d="M160 190L226 110" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="190" r="10" fill="#fff"/>
+            <rect x="92" y="150" width="136" height="44" rx="10" fill="#0B1426" stroke="rgba(255,255,255,.25)"/>
+            <text x="160" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">R$ FIPE</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="container secao" id="consulta" aria-labelledby="titulo-consulta">
+      <h2 id="titulo-consulta">Consulta FIPE</h2>
+      <p class="secao__intro">Escolha o tipo de veículo e siga os campos na ordem: marca, modelo e ano.</p>
+
+      <div class="cartao consulta">
+        <div class="abas" role="tablist" aria-label="Tipo de veículo">
+          <button type="button" role="tab" class="aba" id="aba-cars" data-tipo="cars" aria-selected="true" aria-controls="form-consulta" tabindex="0">Carros</button>
+          <button type="button" role="tab" class="aba" id="aba-motorcycles" data-tipo="motorcycles" aria-selected="false" aria-controls="form-consulta" tabindex="-1">Motos</button>
+          <button type="button" role="tab" class="aba" id="aba-trucks" data-tipo="trucks" aria-selected="false" aria-controls="form-consulta" tabindex="-1">Caminhões</button>
+        </div>
+
+        <form id="form-consulta" class="formulario" role="tabpanel" aria-labelledby="aba-cars" novalidate>
+          <div class="campo">
+            <label for="campo-marca">Marca</label>
+            <select id="campo-marca" name="marca" disabled><option value="">Carregando…</option></select>
+          </div>
+          <div class="campo">
+            <label for="campo-modelo">Modelo</label>
+            <select id="campo-modelo" name="modelo" disabled><option value="">Escolha uma marca</option></select>
+          </div>
+          <div class="campo">
+            <label for="campo-ano">Ano e combustível</label>
+            <select id="campo-ano" name="ano" disabled><option value="">Escolha um modelo</option></select>
+          </div>
+          <div class="formulario__acao">
+            <button type="submit" class="botao botao--primario" id="botao-consultar" disabled>Consultar preço</button>
+          </div>
+        </form>
+
+        <p class="consulta__status" id="consulta-status" role="status" aria-live="polite"></p>
+
+        <div class="erro" id="consulta-erro" role="alert" hidden>
+          <p id="consulta-erro-msg"></p>
+          <button type="button" class="botao botao--secundario" id="botao-tentar-novamente">Tentar novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container secao" id="resultado" aria-labelledby="titulo-resultado" hidden>
+      <article class="cartao resultado">
+        <h2 id="titulo-resultado" tabindex="-1">Resultado da consulta</h2>
+        <div class="resultado__preco">
+          <span class="resultado__rotulo">Preço FIPE</span>
+          <strong id="res-preco">—</strong>
+        </div>
+        <dl class="resultado__dados">
+          <div><dt>Marca</dt><dd id="res-marca">—</dd></div>
+          <div><dt>Modelo</dt><dd id="res-modelo">—</dd></div>
+          <div><dt>Ano modelo</dt><dd id="res-ano">—</dd></div>
+          <div><dt>Combustível</dt><dd id="res-combustivel">—</dd></div>
+          <div><dt>Código FIPE</dt><dd id="res-codigo">—</dd></div>
+          <div><dt>Tipo de veículo</dt><dd id="res-tipo">—</dd></div>
+          <div><dt>Mês de referência</dt><dd id="res-mes">—</dd></div>
+        </dl>
+        <p class="resultado__nota">O valor FIPE é uma referência de mercado. O preço de venda pode variar conforme conservação, quilometragem, região e condições do veículo.</p>
+        <button type="button" class="botao botao--secundario" id="botao-nova-consulta">Nova consulta</button>
+      </article>
+    </section>
+
+    <section class="container secao" id="como-funciona" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Como funciona</h2>
+      <ol class="passos">
+        <li class="cartao passo">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 15v-3l2-5h14l2 5v3M3 15h18M3 15v3h3v-3M18 15v3h3v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="12" r=".8" fill="currentColor"/><circle cx="16.5" cy="12" r=".8" fill="currentColor"/></svg>
+          <h3>Escolha o veículo</h3>
+          <p>Selecione se é carro, moto ou caminhão e depois a marca.</p>
+        </li>
+        <li class="cartao passo">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Informe modelo e ano</h3>
+          <p>Escolha o modelo e o ano com o combustível correspondente.</p>
+        </li>
+        <li class="cartao passo">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9zM15.5 8.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Consulte o valor FIPE</h3>
+          <p>Veja o preço de referência, o código FIPE e o mês da tabela.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__interno">
+      <p class="logo logo--rodape"><span class="logo__fipe">FIPE</span><span class="logo__system">System</span></p>
+      <p>Consulta de preços de veículos com base na Tabela FIPE. Projeto independente, sem vínculo com a Fundação Instituto de Pesquisas Econômicas.</p>
+      <p>© <span id="ano-atual">2026</span> FIPE System</p>
+    </div>
+  </footer>
+</body>
+</html>
